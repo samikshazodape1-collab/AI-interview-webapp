@@ -1,0 +1,54 @@
+<link rel="stylesheet", href="style.css">
+<div class="app">
+  <h1>🎤 AI Interview Practice</h1>
+  <p class="subtitle">Personalized mock interview with AI feedback</p>
+
+  <div class="card">
+    <label>Candidate Name</label>
+    <input type="text" id="candidateName" placeholder="Enter your name">
+
+    <label>Experience Level</label>
+    <select id="experience">
+      <option value="">-- Select --</option>
+      <option value="Fresher">Fresher</option>
+      <option value="Experienced">Experienced</option>
+    </select>
+
+    <label>Select Domain</label>
+    <select id="domain" onchange="loadQuestions()">
+      <option value="">-- Select --</option>
+      <option>HTML</option>
+      <option>CSS</option>
+      <option>JavaScript</option>
+      <option>C</option>
+      <option>C++</option>
+      <option>Java</option>
+      <option>Python</option>
+    </select>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="card hidden" id="submitCard">
+    <button onclick="evaluateAnswer()">Evaluate All Answers</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <h3>AI Evaluation Report</h3>
+    <p><strong>Name:</strong> <span id="resName"></span></p>
+    <p><strong>Experience:</strong> <span id="resExp"></span></p>
+    <p><strong>Score:</strong> <span id="score"></span></p>
+    <p><strong>Rating:</strong> <span id="rating"></span></p>
+    <p><strong>Strengths:</strong> <span id="strengths"></span></p>
+    <p><strong>Improvements:</strong> <span id="improvements"></span></p>
+    <p><strong>Suggestion:</strong> <span id="suggestion"></span></p>
+  </div>
+
+  <div class="card hidden" id="feedbackCard">
+    <h3>User Feedback</h3>
+    <textarea id="userFeedback" placeholder="Share your experience..."></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+    <p id="feedbackMsg"></p>
+  </div>
+</div>
+<script src="script.js"></script>
